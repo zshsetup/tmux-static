@@ -33,7 +33,7 @@ fail() {
 }
 
 version="$("$BIN" -V)"
-echo "$version" | grep -q '^tmux ' || fail "tmux -V: $version"
+grep -q '^tmux ' <<<"$version" || fail "tmux -V: $version"
 pass "$version"
 
 # runs a server on a terminal without terminfo, and reads what a pane printed
